@@ -1,0 +1,20 @@
+{
+  "name": "ia-order-whatsapp",
+  "version": "1.0.0",
+  "description": "COD order confirmation + WhatsApp AI assistant for Algerian online sellers",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "dev": "node --watch --env-file=.env server.js"
+  },
+  "keywords": ["whatsapp", "cod", "algeria", "orders", "chatbot", "claude"],
+  "author": "moussa",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "express": "^5.3.0"
+  }
+}

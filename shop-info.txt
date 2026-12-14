@@ -1,0 +1,10 @@
+Shop name: Boutique Exemple DZ
+Products:
+- Montre connectée X8: 4500 DA
+- Écouteurs sans fil Pro: 2900 DA
+Payment: cash on delivery (الدفع عند الاستلام) only.
+Delivery: with Yalidine to all 58 wilayas.
+Delivery price: Alger 400 DA (home), other wilayas 600-900 DA (home), stop-desk 300-500 DA.
+Delivery time: 24h-72h.
+Returns: exchange possible within 3 days if the product is damaged.
+Working hours: 9h-20h, Saturday to Thursday.

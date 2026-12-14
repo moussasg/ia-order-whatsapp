@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Test order form</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 30px auto; padding: 0 12px; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; cursor: pointer; }
+    pre { background: #f3f3f3; padding: 10px; white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <h2>Test order 🧪</h2>
+
+  <form id="orderForm">
+    <label>Secret (ORDERS_SECRET from .env)</label>
+    <input id="secret" type="password" required />
+
+    <label>Name</label>
+    <input name="name" value="Ali" required />
+
+    <label>Phone</label>
+    <input name="phone" value="0555123456" required />
+
+    <label>Product</label>
+    <input name="product" value="Montre X8" required />
+
+    <label>Price (DA)</label>
+    <input name="price" type="number" value="4500" required />
+
+    <label>Wilaya</label>
+    <input name="wilaya" value="Oran" required />
+
+    <label>Address (optional)</label>
+    <input name="address" value="" />
+
+    <button type="submit">Send order</button>
+    <button type="button" id="showOrders">Show all orders</button>
+  </form>
+
+  <h3>Server answer</h3>
+  <pre id="result">(nothing yet)</pre>
+
+  <script>
+    const form = document.getElementById("orderForm");
+    const result = document.getElementById("result");
+    const secret = document.getElementById("secret");
+
+    // 1) Send a new order (POST /orders)
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault(); // stop the page from reloading
+      const order = Object.fromEntries(new FormData(form)); // inputs -> { name: "Ali", ... }
+      result.textContent = "Sending...";
+      try {
+        const res = await fetch("/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-orders-secret": secret.value },
+          body: JSON.stringify(order),
+        });
+        result.textContent = res.status + "\n" + JSON.stringify(await res.json(), null, 2);
+      } catch (err) {
+        result.textContent = "Error: " + err.message;
+      }
+    });
+
+    // 2) Show all orders (GET /orders)
+    document.getElementById("showOrders").addEventListener("click", async () => {
+      const res = await fetch("/orders", { headers: { "x-orders-secret": secret.value } });
+      result.textContent = res.status + "\n" + JSON.stringify(await res.json(), null, 2);
+    });
+  </script>
+</body>
+</html>

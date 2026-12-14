@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Secrets (never push these!)
+.env
+.env.*
+!.env.example
+
+# Data created when the server runs
+orders.json
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
